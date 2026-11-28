@@ -1,0 +1,79 @@
+/* ============================================================
+ * media-viewer.css — Pełnoekranowa galeria i stories
+ * ============================================================ */
+
+.fullscreen-media-viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px 26px;
+}
+
+.fullscreen-media-viewer.open {
+  display: flex;
+}
+
+.fs-progress-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.fs-progress-seg {
+  flex: 1;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.fs-progress-seg.done {
+  background: #ffffff;
+}
+
+.fs-progress-seg.active {
+  background: var(--accent);
+}
+
+.fs-media-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 22px;
+  margin: 8px 0;
+}
+
+.fs-media-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.fs-tap-left,
+.fs-tap-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.fs-tap-left {
+  left: 0;
+}
+
+.fs-tap-right {
+  right: 0;
+}

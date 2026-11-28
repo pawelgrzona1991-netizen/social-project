@@ -1,0 +1,315 @@
+/* ============================================================
+ * map.css — Zakładka Mapa
+ * ============================================================ */
+
+.gmap-canvas-view {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gmap-full-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #070908;
+}
+
+.native-vector-map-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07090b;
+  cursor: grab;
+  touch-action: none;
+}
+
+.native-vector-map-wrap:active {
+  cursor: grabbing;
+}
+
+.native-vector-map-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.native-map-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.native-map-zoom-controls {
+  position: absolute;
+  right: 14px;
+  top: 196px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.native-zoom-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(14, 15, 19, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.leaflet-ps-pin {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transform: translate(-50%, -100%);
+  transition: transform 0.2s var(--apple-ease);
+}
+
+.leaflet-ps-pin-label {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(12, 13, 17, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+
+.leaflet-ps-pin.active .leaflet-ps-pin-label {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.leaflet-ps-pin-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid #000000;
+}
+
+.leaflet-ps-pin.active .leaflet-ps-pin-dot {
+  width: 13px;
+  height: 13px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  transform: scale(1.12);
+}
+
+.gmap-top-chrome {
+  position: absolute;
+  top: 62px;
+  left: 14px;
+  right: 14px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.gmap-top-chrome > * {
+  pointer-events: auto;
+}
+
+.gmap-filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gmap-filter-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.gmap-filter-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(14, 15, 19, 0.88);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gmap-filter-chip.active {
+  background: var(--accent);
+  color: #000000;
+  border-color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.tonight-radar-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(14, 15, 19, 0.9);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(163, 230, 53, 0.34);
+  font-size: 11px;
+}
+
+.gmap-photo-event-strip {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.gmap-photo-event-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.gmap-thumb-tile {
+  position: relative;
+  width: 118px;
+  height: 66px;
+  border-radius: 13px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-1);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.gmap-thumb-tile.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px rgba(163, 230, 53, 0.38), 0 10px 22px rgba(0, 0, 0, 0.75);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.gmap-thumb-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gmap-thumb-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.22) 65%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+.gmap-thumb-label {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 5px;
+  z-index: 2;
+}
+
+.gmap-thumb-title {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gmap-thumb-meta {
+  font-size: 8.5px;
+  color: var(--accent-bright);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gmap-bottom-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 88px;
+  z-index: 9;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: rgba(14, 15, 19, 0.92);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.82);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.place-ps-offer-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(163, 230, 53, 0.16);
+  border: 1px solid rgba(163, 230, 53, 0.45);
+  color: var(--accent-bright);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.place-card-actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.place-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5.5px 9.5px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.place-action-chip.accent {
+  background: var(--accent);
+  color: #000000;
+  border-color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.place-action-chip.saved {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
