@@ -1,0 +1,338 @@
+/* ============================================================
+ * base.css — Baza: zmienne, reset, kontener aplikacji, górny pasek, widoki, dock
+ * ============================================================ */
+
+:root {
+  --oled: #000000;
+  --surface-1: #0c0d10;
+  --surface-2: #16171c;
+  --surface-3: #22242b;
+  --glass: rgba(24, 25, 30, 0.66);
+  --glass-heavy: rgba(14, 15, 18, 0.88);
+  --hairline: rgba(255, 255, 255, 0.11);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --text: #f5f5f7;
+  --text-muted: #9697a0;
+  --accent: #a3e635;
+  --accent-bright: #bef264;
+  --accent-soft: rgba(163, 230, 53, 0.16);
+  --accent-glow: rgba(163, 230, 53, 0.34);
+  --rec-bright: #fef08a;
+  --rec-warm: #fde047;
+  --rec-soft: rgba(254, 240, 138, 0.16);
+  --rec-border: rgba(254, 240, 138, 0.52);
+  --selected-gold: #f5c242;
+  --selected-soft: rgba(245, 194, 66, 0.15);
+  --apple-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* KONTENER APLIKACJI (100% BAZA v24) */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--oled);
+  overflow: hidden;
+}
+
+#main-app-shell.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 520px) {
+  body {
+    background: radial-gradient(circle at 50% 0%, #141910 0%, #000000 70%);
+  }
+
+  .app-shell {
+    height: min(880px, 94dvh);
+    margin-top: 3dvh;
+    border-radius: 48px;
+    border: 1px solid var(--hairline-strong);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+}
+
+.ambient-glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(163, 230, 53, 0.09) 0%, transparent 68%);
+  top: -160px;
+  right: -120px;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(30px);
+}
+
+/* GÓRNY PASEK */
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.top-bar.hidden-for-detail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.app-shell:has(#view-profile.active) .top-bar,
+.top-bar.profile-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none !important;
+}
+
+.app-shell:has(#view-profile.active) .top-bar > *,
+.top-bar.profile-hidden > * {
+  pointer-events: none !important;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--accent-bright), #65a30d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  box-shadow: 0 4px 18px var(--accent-glow);
+}
+
+.brand-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+}
+
+.brand-name span {
+  display: block;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.glass-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--glass);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.22s var(--apple-ease), background 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-btn:hover {
+  border-color: var(--hairline-strong);
+}
+
+.glass-btn:active {
+  transform: scale(0.9);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* WIDOKI */
+.view {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.view.active {
+  display: block;
+  animation: appleViewIn 0.32s var(--apple-ease);
+}
+
+@keyframes appleViewIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* SEKCJE EDITORIAL (PEOPLE, ROZMOWY, PROFIL) */
+.section-view {
+  padding: 82px 20px 114px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.section-view::-webkit-scrollbar {
+  display: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.pill-badge {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(163, 230, 53, 0.3);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.selected-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--selected-soft);
+  border: 1px solid rgba(245, 194, 66, 0.45);
+  color: var(--selected-gold);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* PŁYWAJĄCY DOCK */
+.dock-wrap {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  z-index: 40;
+  pointer-events: auto;
+}
+
+.dock {
+  height: 62px;
+  background: var(--glass-heavy);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
+}
+
+.dock-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s var(--apple-ease);
+}
+
+.dock-btn.active {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.toast {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--glass-heavy);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(163, 230, 53, 0.4);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 90;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+}
