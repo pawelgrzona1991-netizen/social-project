@@ -1,0 +1,288 @@
+/* ============================================================
+ * media-viewer.css — Pełnoekranowa galeria, stories i komentarze na zdjęciach
+ * ============================================================ */
+
+/* PEŁNOEKRANOWA GALERIA ZDJĘĆ I STORIES */
+
+.fullscreen-media-viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px 22px;
+}
+
+.fullscreen-media-viewer.open {
+  display: flex;
+}
+
+.fs-progress-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.fs-progress-seg {
+  flex: 1;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.fs-progress-seg.done {
+  background: #ffffff;
+}
+
+.fs-progress-seg.active {
+  background: var(--accent);
+}
+
+.fs-media-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 22px;
+  margin: 8px 0;
+}
+
+.fs-media-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.fs-tap-left,
+.fs-tap-right {
+  position: absolute;
+  top: 0;
+  bottom: 190px;
+  width: 38%;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.fs-tap-left {
+  left: 0;
+}
+
+.fs-tap-right {
+  right: 0;
+}
+
+/* NAKŁADKA KOMENTARZY W PEŁNOEKRANOWEJ GALERII I STORIES */
+.fs-comments-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.52) 55%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.fs-comments-overlay {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.fs-comments-stream {
+  max-height: 168px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+}
+
+.fs-comments-stream::-webkit-scrollbar {
+  display: none;
+}
+
+.fs-comment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  animation: fsCommentSlideIn 0.28s var(--apple-ease);
+}
+
+@keyframes fsCommentSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fs-comment-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  margin-top: 1px;
+}
+
+.fs-comment-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.fs-comment-author {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.fs-comment-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(245, 245, 247, 0.88);
+  line-height: 1.3;
+  margin-top: 1px;
+  word-break: break-word;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.fs-comment-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 14px;
+  border-radius: 999px;
+  background: rgba(18, 19, 24, 0.78);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+.fs-comment-form:focus-within {
+  border-color: var(--accent);
+}
+
+.fs-comment-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.fs-comment-input::placeholder {
+  color: rgba(245, 245, 247, 0.48);
+}
+
+.fs-comment-send {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.18s var(--apple-ease), background 0.18s ease;
+}
+
+.fs-comment-send:hover {
+  background: var(--accent-bright);
+}
+
+.fs-comment-send:active {
+  transform: scale(0.9);
+}
+
+/* PRZEMIJAJĄCE POJEDYNCZE KOMENTARZE W SEKCJI DISCOVER */
+.discover-ephemeral-comment {
+  position: absolute;
+  left: 20px;
+  right: 76px;
+  bottom: 236px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: max-content;
+  padding: 6px 12px 6px 7px;
+  border-radius: 999px;
+  background: rgba(14, 15, 19, 0.62);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s var(--apple-ease), transform 0.45s var(--apple-ease);
+}
+
+.discover-ephemeral-comment.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.discover-ephemeral-comment img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(163, 230, 53, 0.55);
+}
+
+.discover-ephemeral-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.discover-ephemeral-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  line-height: 1.15;
+}
+
+.discover-ephemeral-text {
+  font-size: 11.5px;
+  color: rgba(245, 245, 247, 0.92);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 225px;
+}
