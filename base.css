@@ -339,7 +339,7 @@ body {
 
 /* PROJECT SOCIAL — compact social discovery navigation */
 .discover-mode-switch{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(15,16,19,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);pointer-events:auto}
-.discover-mode-btn{border:0;border-radius:999px;padding:8px 15px;background:transparent;color:rgba(255,255,255,.58);font:600 11px/1 inherit;letter-spacing:.01em;cursor:pointer;transition:background .2s ease,color .2s ease}
+.discover-mode-btn{border:0;border-radius:999px;padding:8px 15px;background:transparent;color:rgba(255,255,255,.58);font:inherit;font-size:11px;font-weight:600;line-height:1;letter-spacing:.01em;cursor:pointer;transition:background .2s ease,color .2s ease}
 .discover-mode-btn.active{background:#f4f4f5;color:#111216;box-shadow:0 2px 10px rgba(0,0,0,.24)}
 .dock-btn[data-tab="people"]{display:none}
 .dock-btn[data-tab="map"]{order:2}.dock-btn[data-tab="chats"]{order:3}.dock-btn[data-tab="profile"]{order:4}.dock-btn[data-tab="discover"]{order:1}
