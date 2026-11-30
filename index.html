@@ -1373,8 +1373,8 @@ Nie masz jeszcze konta w PROJECT SOCIAL?
 
 <header id="main-top-bar" class="top-bar">
 <div class="discover-mode-switch" role="tablist" aria-label="Tryb odkrywania">
-<button class="discover-mode-btn active" type="button" onclick="switchTab('discover')">For You</button>
-<button class="discover-mode-btn" type="button" onclick="switchTab('people')">Nearby</button>
+<button class="discover-mode-btn active" type="button" onclick="switchTab('discover');this.classList.add('active');this.nextElementSibling.classList.remove('active')">For You</button>
+<button class="discover-mode-btn" type="button" onclick="switchTab('people');this.classList.add('active');this.previousElementSibling.classList.remove('active')">Nearby</button>
 </div>
 <div class="top-actions">
 <button class="glass-btn" type="button" aria-label="Powiadomienia" onclick="showToast('Okres próbny: aktywne 24h przed weryfikacją')">
