@@ -345,3 +345,5 @@ body {
 .dock-btn[data-tab="map"]{order:2}.dock-btn[data-tab="chats"]{order:3}.dock-btn[data-tab="profile"]{order:4}.dock-btn[data-tab="discover"]{order:1}
 .dock{justify-content:space-around;max-width:330px;margin:0 auto;background:rgba(18,19,23,.82);border-color:rgba(255,255,255,.09);box-shadow:0 16px 42px rgba(0,0,0,.55)}
 .dock-btn.active{background:#f4f4f5;color:#111216;box-shadow:0 3px 14px rgba(255,255,255,.12)}
+
+.app-shell:not(:has(#view-discover.active)) .discover-mode-switch{display:none}
