@@ -2027,16 +2027,16 @@ Wyloguj się i wróć do ekranu startowego
 <div id="fs-tap-right" class="fs-tap-right" onclick="stepGallerySlide(1)"></div>
 <img id="fs-main-image" src="" alt="" />
 
-<!-- WARSTWA KOMENTARZY NAKŁADANA NA ZDJĘCIE (STORIES + GALERIA) -->
-<div id="fs-comments-scrim" class="fs-comments-scrim"></div>
+<!-- KOMENTARZE W STYLU SOCIAL: TREŚĆ NA ZDJĘCIU + DOLNY PASEK -->
+<div id="fs-comments-scrim" class="fs-comments-scrim" aria-hidden="true"></div>
 <div id="fs-comments-overlay" class="fs-comments-overlay">
-<div id="fs-comments-stream" class="fs-comments-stream"></div>
-<form class="fs-comment-form" onsubmit="submitFullscreenPhotoComment(event)">
-<input id="fs-comment-input" class="fs-comment-input" type="text" maxlength="180" placeholder="Dodaj komentarz..." autocomplete="off" />
-<button type="submit" class="fs-comment-send" aria-label="Wyślij komentarz">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-</button>
-</form>
+  <div id="fs-comments-stream" class="fs-comments-stream" aria-live="polite"></div>
+  <form class="fs-comment-form" onsubmit="submitFullscreenPhotoComment(event)">
+    <input id="fs-comment-input" class="fs-comment-input" type="text" maxlength="180" placeholder="Dodaj komentarz..." autocomplete="off" aria-label="Treść komentarza" />
+    <button type="submit" class="fs-comment-send" aria-label="Wyślij komentarz">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    </button>
+  </form>
 </div>
 </div>
 
