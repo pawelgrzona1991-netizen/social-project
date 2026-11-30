@@ -87,7 +87,7 @@ function renderFullscreenComments(mediaKey, mode) {
   const comments = getCommentsForMediaKey(mediaKey, mode);
   streamEl.innerHTML = comments.map(c => `
     <div class="fs-comment-row">
-      <img class="fs-comment-avatar" src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.author)}" />
+      <img class="fs-comment-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />
       <div class="fs-comment-body">
         <div class="fs-comment-author">${escapeHtml(c.author)}</div>
         <div class="fs-comment-text">${escapeHtml(c.text)}</div>
