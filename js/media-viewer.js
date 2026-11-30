@@ -87,7 +87,7 @@ function renderFullscreenComments(mediaKey, mode) {
   const comments = getCommentsForMediaKey(mediaKey, mode);
   streamEl.innerHTML = comments.map(c => `
     <div class="fs-comment-row">
-      <img class="fs-comment-avatar" src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.author)}" />
+      <img class="fs-comment-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />
       <div class="fs-comment-body">
         <div class="fs-comment-author">${escapeHtml(c.author)}</div>
         <div class="fs-comment-text">${escapeHtml(c.text)}</div>
@@ -270,6 +270,58 @@ function renderMediaCardsHtml(items, kind, uniqueSuffix = '', reactProfileId = '
   `;
 }
 
+/* OBSŁUGA GESTÓW I DOTKNIĘĆ W GALERII */
+let galleryPointerStart = null;
+
+function handleGalleryPointerDown(event) {
+  if (!activeGalleryContext || event.button > 0) return;
+  if (event.target.closest('button, input, form, a, .fs-comments-overlay')) return;
+  galleryPointerStart = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    target: event.target
+  };
+}
+
+function handleGalleryPointerUp(event) {
+  if (!galleryPointerStart || galleryPointerStart.id !== event.pointerId) return;
+  const start = galleryPointerStart;
+  galleryPointerStart = null;
+
+  if (!activeGalleryContext || start.target.closest('button, input, form, a, .fs-comments-overlay')) return;
+
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+
+  if (absX > 42 && absX > absY * 1.25) {
+    event.preventDefault();
+    event.stopPropagation();
+    stepGallerySlide(dx < 0 ? 1 : -1);
+    return;
+  }
+
+  if (absX < 12 && absY < 12) {
+    const stage = document.querySelector('.fs-media-stage');
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const relativeX = event.clientX - rect.left;
+    if (relativeX < rect.width * 0.38) stepGallerySlide(-1);
+    else if (relativeX > rect.width * 0.62) stepGallerySlide(1);
+  }
+}
+
+function ensureGalleryPointerHandlers() {
+  const stage = document.querySelector('.fs-media-stage');
+  if (!stage || stage.dataset.galleryGestures === 'ready') return;
+  stage.dataset.galleryGestures = 'ready';
+  stage.addEventListener('pointerdown', handleGalleryPointerDown, { passive: true });
+  stage.addEventListener('pointerup', handleGalleryPointerUp);
+  stage.addEventListener('pointercancel', () => { galleryPointerStart = null; });
+}
+
 /* PEŁNOEKRANOWA GALERIA ZDJĘĆ (ODKRYWAJ + STORIES + ZDJĘCIA W CZACIE) */
 let activeGalleryContext = null;
 
@@ -319,6 +371,7 @@ function renderActiveFullscreenGallery() {
 
   const slide = slides[index];
   const viewer = document.getElementById('fullscreen-media-viewer');
+  ensureGalleryPointerHandlers();
   const progRow = document.getElementById('fs-progress-row');
   const tapL = document.getElementById('fs-tap-left');
   const tapR = document.getElementById('fs-tap-right');
