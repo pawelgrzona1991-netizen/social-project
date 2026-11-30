@@ -1,0 +1,235 @@
+/* ============================================================
+   PROJECT SOCIAL — OBSIDIAN / CHAMPAGNE
+   Alternate visual direction. Keeps existing screens and behavior.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+  --oled: #080808;
+  --surface-1: #111111;
+  --surface-2: #191919;
+  --surface-3: #242321;
+  --glass: rgba(25, 24, 22, .68);
+  --glass-heavy: rgba(13, 13, 13, .90);
+  --hairline: rgba(235, 224, 204, .12);
+  --hairline-strong: rgba(235, 224, 204, .22);
+  --text: #f5f2ec;
+  --text-muted: #a7a29a;
+  --accent: #d7b889;
+  --accent-bright: #f0d7ad;
+  --accent-soft: rgba(215, 184, 137, .15);
+  --accent-glow: rgba(215, 184, 137, .24);
+  --rec-bright: #f1dfbf;
+  --rec-warm: #d7b889;
+  --rec-soft: rgba(215, 184, 137, .13);
+  --rec-border: rgba(215, 184, 137, .48);
+  --selected-gold: #e4c99e;
+  --selected-soft: rgba(215, 184, 137, .14);
+  --apple-ease: cubic-bezier(.22, .68, 0, 1);
+}
+
+html, body {
+  background: #080808;
+  color: var(--text);
+  letter-spacing: -.012em;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(166, 132, 91, .15), transparent 42%),
+    radial-gradient(ellipse at 100% 100%, rgba(100, 82, 61, .09), transparent 35%),
+    #080808;
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(185, 153, 111, .055), transparent 36%),
+    #090909;
+}
+
+@media (min-width: 520px) {
+  body { background:
+    radial-gradient(circle at 50% 0%, #27221c 0%, #0b0b0b 58%, #050505 100%); }
+  .app-shell {
+    border-color: rgba(231, 211, 180, .20);
+    box-shadow: 0 42px 130px rgba(0,0,0,.92), 0 0 0 1px rgba(255,255,255,.025), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+}
+
+.ambient-glow {
+  background: radial-gradient(circle, rgba(215,184,137,.09) 0%, transparent 68%);
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #f0d7ad, #a98b63);
+  color: #17120c;
+  box-shadow: 0 4px 20px rgba(215,184,137,.22);
+}
+
+.brand-name span { color: var(--accent-bright); }
+.notif-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+
+.glass-btn, .dock, .glass-panel, .glass-card {
+  border-color: var(--hairline);
+}
+
+.glass-btn:hover, .dock-btn:hover { border-color: var(--hairline-strong); }
+
+.dock {
+  background: rgba(17,17,17,.82);
+  border-color: rgba(231,211,180,.16);
+  box-shadow: 0 18px 48px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter: blur(32px) saturate(135%);
+  -webkit-backdrop-filter: blur(32px) saturate(135%);
+}
+
+.dock-btn.active, .dock-btn[aria-current="page"] {
+  color: var(--accent-bright);
+}
+.dock-btn.active svg, .dock-btn[aria-current="page"] svg {
+  filter: drop-shadow(0 0 7px rgba(215,184,137,.35));
+}
+
+.section-title, .brand-name, .profile-name { letter-spacing: -.035em; }
+
+.pill-badge, .selected-badge {
+  background: var(--accent-soft);
+  border-color: var(--rec-border);
+  color: var(--accent-bright);
+}
+
+.chip-btn.active, .cat-pill.active, .gmap-filter-chip.active,
+.filter-chip.active, .tab-btn.active {
+  background: linear-gradient(145deg, #f0d7ad, #c4a477);
+  border-color: #e5cda8;
+  color: #17130e;
+  box-shadow: 0 5px 18px rgba(215,184,137,.15);
+}
+
+.glass-card, .ios-select-box, .media-add-grid, .music-carousel-card,
+.fw-poster-frame, .apple-section, .plan-pick-item {
+  background-color: rgba(24,23,21,.78);
+  border-color: var(--hairline);
+}
+
+input, textarea, select, .media-mini-input {
+  accent-color: var(--accent);
+}
+input:focus, textarea:focus, select:focus, .media-mini-input:focus {
+  border-color: rgba(215,184,137,.72) !important;
+  box-shadow: 0 0 0 3px rgba(215,184,137,.09);
+}
+
+.verified-badge, .fs-comment-send, .primary-btn, .btn-primary {
+  background: linear-gradient(145deg, #f0d7ad, #c4a477);
+  color: #17130e;
+  box-shadow: 0 5px 18px rgba(215,184,137,.18);
+}
+
+.location-line svg, .gmap-thumb-meta, .apple-section-title svg {
+  color: var(--accent-bright);
+}
+
+.card-quick-voice-btn, .shared-traits-single-line {
+  border-color: rgba(215,184,137,.42);
+  color: var(--accent-bright);
+  background: rgba(215,184,137,.09);
+}
+
+.swipe-decision-badge.like {
+  background: rgba(215,184,137,.18);
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+  box-shadow: 0 10px 26px rgba(215,184,137,.16);
+}
+
+.photo-gallery-pill, .tag-chip, .ios-status-btn {
+  background-color: rgba(17,17,17,.58);
+  border-color: rgba(235,224,204,.18);
+}
+
+.gmap-full-wrap, .native-vector-map-wrap { background: #101113; }
+.gmap-filter-chip.active {
+  background: linear-gradient(145deg, #f0d7ad, #c4a477);
+  color: #17130e;
+}
+.leaflet-ps-pin.active .leaflet-ps-pin-label {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+.leaflet-ps-pin.active .leaflet-ps-pin-dot {
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+.gmap-bottom-card, .plan-meet-popover {
+  background: rgba(17,17,17,.91);
+  border-color: rgba(215,184,137,.24);
+  box-shadow: 0 22px 56px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.gmap-thumb-tile.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px rgba(215,184,137,.28), 0 10px 22px rgba(0,0,0,.75);
+}
+.place-ps-offer-pill, .plan-badge.pro, .verify-status-pill.verified {
+  background: rgba(215,184,137,.14);
+  border-color: rgba(215,184,137,.48);
+  color: var(--accent-bright);
+  box-shadow: 0 0 16px rgba(215,184,137,.08);
+}
+
+.story-bubble-ring {
+  background: linear-gradient(135deg, #f0d7ad, #927653);
+}
+.chat-sheet, .chat-topbar { background-color: #0b0b0b; }
+.chat-row { border-color: rgba(235,224,204,.09); }
+.proposal-msg-card, .place-msg-card {
+  border-color: rgba(215,184,137,.25);
+}
+.proposal-msg-card.mine, .place-msg-card.mine {
+  background: linear-gradient(160deg, rgba(215,184,137,.12), rgba(20,19,17,.96));
+}
+.proposal-option-row.chosen, .plan-pick-item.selected {
+  border-color: var(--accent);
+  background: rgba(215,184,137,.10);
+}
+.proposal-choose-btn.chosen, .place-action-pill.primary {
+  background: linear-gradient(145deg, #f0d7ad, #c4a477);
+  color: #17130e;
+  border-color: transparent;
+}
+
+#view-profile .apple-section {
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(215,184,137,.018));
+  border-color: rgba(235,224,204,.12);
+}
+.profile-discover-hero {
+  border-color: rgba(235,224,204,.20);
+  box-shadow: 0 22px 52px rgba(0,0,0,.72);
+}
+.plan-badge.pro, .verify-status-pill.verified { color: var(--accent-bright); }
+
+.fs-progress-seg.active { background: var(--accent-bright); }
+.fs-comment-form {
+  background: rgba(20,19,17,.58);
+  border-color: rgba(235,224,204,.15);
+}
+.fs-comment-form:focus-within { border-color: rgba(215,184,137,.55); }
+.fs-comment-send {
+  background: linear-gradient(145deg, #f0d7ad, #c4a477);
+  color: #17130e;
+}
+
+/* Zastąpienie kilku najczęściej używanych klas Tailwind z dawnym limonkowym akcentem. */
+[class~="bg-[#a3e635]"] { background: linear-gradient(145deg,#f0d7ad,#c4a477) !important; color:#17130e !important; }
+[class~="text-[#a3e635]"], [class~="text-lime-400"], [class~="text-lime-300"] { color: var(--accent-bright) !important; }
+[class~="border-[#a3e635]"] { border-color: var(--accent) !important; }
+[class~="bg-emerald-500/[0.04]"] { background-color: rgba(215,184,137,.035) !important; }
+[class~="bg-[#0b0c0e]"] { background-color: #0b0b0b !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-btn, .dock-btn, .chip-btn, .gmap-filter-chip, .place-action-chip {
+    transition-duration: .28s;
+    transition-timing-function: var(--apple-ease);
+  }
+}
