@@ -275,7 +275,7 @@ let galleryPointerStart = null;
 
 function handleGalleryPointerDown(event) {
   if (!activeGalleryContext || event.button > 0) return;
-  if (event.target.closest('button, input, form, a')) return;
+  if (event.target.closest('button, input, form, a, .fs-comments-overlay')) return;
   galleryPointerStart = {
     id: event.pointerId,
     x: event.clientX,
@@ -289,7 +289,7 @@ function handleGalleryPointerUp(event) {
   const start = galleryPointerStart;
   galleryPointerStart = null;
 
-  if (!activeGalleryContext || start.target.closest('button, input, form, a')) return;
+  if (!activeGalleryContext || start.target.closest('button, input, form, a, .fs-comments-overlay')) return;
 
   const dx = event.clientX - start.x;
   const dy = event.clientY - start.y;
